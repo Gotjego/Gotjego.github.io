@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergey Goldakov — Engineer: unattended systems with a physical part</title>
+<meta name="description" content="Full-stack and IoT engineer. Firmware, backend, web, infrastructure — shipped end-to-end. ESP32/MQTT, Node.js, Unity/C#, fault tolerance, billing. Remote only.">
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#151b23; --line:#26303d;
+    --ink:#e6edf3; --dim:#9aa7b4; --dim2:#6e7c8c;
+    --acc:#58c4ff; --acc2:#ffb454; --ok:#3fb950;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{line-height:1.25;margin:0}
+  code{font-family:var(--mono);font-size:.9em;background:#1b2430;padding:.1em .4em;border-radius:4px}
+
+  /* hero */
+  header{border-bottom:1px solid var(--line);background:
+     radial-gradient(900px 340px at 15% -10%, rgba(88,196,255,.13), transparent 70%),
+     radial-gradient(700px 300px at 90% 0%, rgba(255,180,84,.10), transparent 70%)}
+  .hero{padding:72px 0 56px}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin-bottom:14px}
+  h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.02em}
+  .tag{margin-top:16px;font-size:clamp(17px,2.4vw,21px);color:var(--ink);max-width:44em}
+  .meta{margin-top:18px;color:var(--dim);font-size:15px}
+  .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);
+       background:var(--bg2);color:var(--ink);font-weight:600;font-size:15px}
+  .btn:hover{border-color:var(--acc);text-decoration:none}
+  .btn.p{background:var(--acc);color:#06121c;border-color:var(--acc)}
+
+  /* sections */
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim2);margin-bottom:26px}
+  h3{font-size:19px;margin-bottom:6px}
+  p{margin:0 0 14px}
+  .lead{font-size:18px;max-width:46em}
+
+  .grid{display:grid;gap:18px}
+  @media(min-width:720px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}}
+
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card p:last-child{margin-bottom:0}
+  .card .sub{font-family:var(--mono);font-size:12px;color:var(--dim2);margin-bottom:10px;letter-spacing:.04em}
+  .card ul{margin:10px 0 0;padding-left:20px;color:var(--dim)}
+  .card li{margin-bottom:6px}
+  .card li:last-child{margin-bottom:0}
+
+  .num{font-family:var(--mono);color:var(--acc2);font-weight:700}
+
+  /* work items */
+  .item{padding:22px 0;border-top:1px solid var(--line)}
+  .item:first-of-type{border-top:none;padding-top:0}
+  .item .when{font-family:var(--mono);font-size:12.5px;color:var(--dim2);margin-bottom:8px}
+  .item ul{margin:12px 0 0;padding-left:20px;color:var(--dim)}
+  .item li{margin-bottom:7px}
+  .links{margin-top:12px;font-size:14.5px;font-family:var(--mono)}
+
+  /* repos */
+  .repo{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px;color:var(--ink)}
+  .repo:hover{border-color:var(--acc);text-decoration:none}
+  .repo .name{font-family:var(--mono);font-size:15px;color:var(--acc);margin-bottom:8px;word-break:break-word}
+  .repo .d{color:var(--dim);font-size:14.5px}
+  .repo .badge{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:11.5px;
+     color:var(--ok);border:1px solid #21402c;background:#10261a;border-radius:20px;padding:2px 10px}
+
+  /* stack */
+  .stack{display:grid;gap:14px}
+  @media(min-width:720px){.stack{grid-template-columns:170px 1fr}}
+  .stack dt{font-family:var(--mono);font-size:13px;color:var(--dim2);letter-spacing:.04em;padding-top:2px}
+  .stack dd{margin:0 0 4px;color:var(--dim)}
+  @media(max-width:719px){.stack dd{margin-bottom:14px}}
+
+  .fit{list-style:none;padding:0;margin:0}
+  .fit li{padding-left:26px;position:relative;margin-bottom:10px;color:var(--dim)}
+  .fit li b{color:var(--ink)}
+  .fit li::before{position:absolute;left:0;top:0;font-family:var(--mono)}
+  .yes li::before{content:"+";color:var(--ok)}
+  .no li::before{content:"\2212";color:#d2604f}
+
+  footer{padding:48px 0 64px;color:var(--dim)}
+  footer .big{font-size:20px;color:var(--ink);margin-bottom:14px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--mono);font-size:15px}
+  .note{margin-top:26px;font-size:13px;color:var(--dim2)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div class="kicker">Odesa, Ukraine · remote only</div>
+    <h1>Sergey Goldakov</h1>
+    <p class="tag">I build systems that connect hardware to the cloud and to money — and that keep running when nobody is watching.</p>
+    <p class="meta">Firmware · backend · web · infrastructure · release. Three products of my own in production, two of them on machines standing in other people&rsquo;s venues.</p>
+    <div class="cta">
+      <a class="btn p" href="https://www.linkedin.com/in/sergey-goldakov-113174283/">LinkedIn</a>
+      <a class="btn" href="https://github.com/Gotjego">GitHub</a>
+      <a class="btn" href="#open-source">Open source</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What I actually do</h2>
+    <p class="lead">I take a physical product from nothing to production on my own: the firmware on the microcontroller, the backend that bills it, the panel the operator uses, the infrastructure it runs on, and the release process that keeps it updated.</p>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card">
+        <div class="sub">01 — design for the failure</div>
+        <h3>Not for the demo</h3>
+        <p>What happens when the node dies, the broker is unreachable, the power goes out and the network disappears mid-session — that is the requirement, not the edge case. The business keeps working.</p>
+      </div>
+      <div class="card">
+        <div class="sub">02 — product calls, not only technical</div>
+        <h3>The venue decides</h3>
+        <p>In the quiz product the runtime never calls the network, and a show is blocked from play until every line is voiced. Both came from the room, not the code: bars have bad Wi&#8209;Fi, and a half-voiced host humiliates the product in front of paying guests.</p>
+      </div>
+      <div class="card">
+        <div class="sub">03 — measure the money</div>
+        <h3>Cost per clip, not per guess</h3>
+        <p>Cost per generated clip, per minute of video, reconciled against real billing. At <span class="num">25&nbsp;000</span> clips per language, guessing gets expensive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Evidence — what is built and running</h2>
+
+    <div class="item">
+      <div class="when">2026 → present · own product · commercial</div>
+      <h3>DriveMania Quiz — live quiz-show product</h3>
+      <p>AI hosts, physical buzzers, up to 12 players, arriving as one box and running unattended at partner venues. Sole engineer: engine, content pipeline, licensing, infrastructure, release.</p>
+      <p><b>Built in 39 days</b> — first commit 4 July 2026, working commercial product 12 August 2026: <span class="num">1021</span> commits, ~<span class="num">49 000</span> lines of C#, <span class="num">366</span> Python pipeline tools. My first game project ever. It went that fast because it was assembled on my own platform — hardware binding and the rental/licensing layer from CountGuru, the media pipeline from Robotehnica.</p>
+      <ul>
+        <li>Unity, C#, IL2CPP — UI built entirely in code, no scenes or prefabs; HID input for wired and wireless controllers with LED output.</li>
+        <li>Cache-first speech pipeline: content-addressed clips, deterministic voice resolution shared by game, scanner and batch synthesiser, hard gate against playing an unvoiced show. Offline is a first-class mode.</li>
+        <li>In-game A/V capture through my own P/Invoke: screen, camera via DirectShow, system audio via a WASAPI loopback implementation — the standard library fails under IL2CPP.</li>
+        <li>Licensing: RSA-signed offline licences with machine binding, AES-256-GCM content packs, activation service, partner cabinet with device health telemetry.</li>
+        <li>Content at scale: 7 shows, 20 000+ questions in two languages, generated host art and 130+ player avatars, a release pipeline producing every video format, language and subtitle variant in one command.</li>
+      </ul>
+      <p class="links">→ <a href="https://drivemaniaquiz.com">drivemaniaquiz.com</a></p>
+    </div>
+
+    <div class="item">
+      <div class="when">2018 → present · own business and product</div>
+      <h3>RaceKing — the attractions, and the control system for them</h3>
+      <p>First I built the attractions themselves: six slot-car tracks (up to 18 m, up to six racers at once, one two-storey, digital lane-change sections, lap timing) and four RC tracks — mechanics, electronics, live results. Then I wrote the control and billing system, because nothing off the shelf counted sessions and money the way the business needed.</p>
+      <p>Two operating formats — fixed venues and travelling events. For the travelling one I earned a category CE licence and moved the tracks myself: one person designed the electronics, wrote the backend and the operator panel, dealt with the customers and drove the attraction to the venue. The site, the visual identity and the photography are mine as well.</p>
+      <p class="links">→ <a href="https://raceking.com.ua">raceking.com.ua</a></p>
+    </div>
+
+    <div class="item">
+      <div class="when">2026 → present · own product · in commercial operation</div>
+      <h3>CountGuru V2 — rental, attractions and gaming zones</h3>
+      <p>A fault-tolerant control and billing platform: retro console stations powered through relays, board game rental with inventory state, staff shifts, revenue analytics across eight years of data. Hardware, backend and web are all mine.</p>
+      <ul>
+        <li>ESP32 firmware (C++, PlatformIO) driving 8-channel relay banks; MQTT client with two brokers and automatic failover from local to cloud.</li>
+        <li>Two Raspberry Pi in hot-standby with watchdogs — the surviving node takes control and the business keeps running.</li>
+        <li>Blackout survival: emergency Wi-Fi access point served from the controller and logging to its flash until connectivity returns.</li>
+        <li>Node.js and TypeScript, Prisma with PostgreSQL, Redis, BullMQ for session timers and alerts; bidirectional sync with the cloud every ten seconds — offline-first, so the network never blocks a live session.</li>
+        <li>Next.js panel: shifts, tariffs, heatmaps, P&amp;L, XLSX and PDF export with Cyrillic fonts. Telegram Login and Google OAuth over shared JWT.</li>
+        <li>Docker Compose, Traefik with automatic TLS, Mosquitto with auth, Cloudflare DNS — servers I administer myself, including recovery at night.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="when">2026 → present · own product · SaaS</div>
+      <h3>Robotehnica — content automation and cross-posting</h3>
+      <ul>
+        <li>Distributed Node.js v22 backend, PostgreSQL, Redis, BullMQ for guaranteed delivery; Docker with Traefik on a 32-core server.</li>
+        <li>Media pipeline in FFmpeg: automated assembly, ASS subtitles, smart crop; cloud and local TTS engines; Face-API and Tesseract OCR to hide personal data on video automatically.</li>
+        <li>Publishing through official APIs — Instagram, TikTok, YouTube, Threads, Facebook, WooCommerce — with streaming upload and resume, automatic token refresh, proxy chains where regional restrictions apply.</li>
+        <li>Internal virtual currency plus bank acquiring with signature-verified webhooks.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="when">April – December 2025 · technical project lead · under NDA</div>
+      <h3>US fintech — business advances and private investor capital</h3>
+      <p>Wrote the specification and architecture and led an external development team; mapped a live operational flow into requirements; owned investor reporting and fixed its logic (annual return had ignored each investor&rsquo;s join date). Delivered a successful MVP presentation in September 2025 after the team, working before I joined, had produced no result.</p>
+      <ul>
+        <li>Told the client plainly that the chosen card processor does not serve that industry at all — then routed the funding flow onto something that clears such payments, with on-chain verification.</li>
+        <li>Reconciled contractor invoices line by line against the actual code: work already paid for six months earlier was being billed again, and a delivered &ldquo;admin system&rdquo; did not exist. The double payment did not happen.</li>
+        <li>Designed the second version around an event-sourced ledger — balances computed from immutable events instead of edited in place — after finding three money-affecting errors in manual spreadsheets.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="when">2020 · own project · author of the specification</div>
+      <h3>Survey data collection platform</h3>
+      <p>The whole survey cycle: an interviewer runs the interview on a tablet offline with methodology prompts and mandatory video recording; questionnaire and video reach the server; human moderators compare recording against answers, and their corrections feed the client&rsquo;s final summary tables. It exposed not only outright falsification but breaches of methodology — a misread introduction, a question rephrased, a respondent nudged. Idea, architecture and specification mine; an external team built it in stages.</p>
+    </div>
+  </div>
+</section>
+
+<section id="open-source">
+  <div class="wrap">
+    <h2>Open source — extracted from shipped products</h2>
+    <p class="lead">Three single-purpose libraries, each pulled out of a product that runs in production, with the commercial parts left behind. MIT, no dependencies, CI that builds and runs them.</p>
+    <div class="grid g3" style="margin-top:26px">
+      <a class="repo" href="https://github.com/Gotjego/wasapi-loopback-il2cpp">
+        <div class="name">wasapi-loopback-il2cpp</div>
+        <div class="d">Record Windows system audio to WAV from C#, including inside Unity IL2CPP builds, where the usual libraries fail.</div>
+        <span class="badge">MIT · CI green</span>
+      </a>
+      <a class="repo" href="https://github.com/Gotjego/esp32-mqtt-failover">
+        <div class="name">esp32-mqtt-failover</div>
+        <div class="d">MQTT client for ESP32 that survives a broker going away: failover across a list of brokers, bounded backoff, <code>millis()</code> overflow safe.</div>
+        <span class="badge">MIT · CI green</span>
+      </a>
+      <a class="repo" href="https://github.com/Gotjego/il2cpp-child-process">
+        <div class="name">il2cpp-child-process</div>
+        <div class="d">Launch and control child processes from C# in IL2CPP builds, where <code>System.Diagnostics.Process</code> does not work at all.</div>
+        <span class="badge">MIT · CI green</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Stack</h2>
+    <dl class="stack">
+      <dt>Embedded / IoT</dt><dd>ESP32 · C/C++ (Arduino, PlatformIO) · MQTT (Mosquitto) · Raspberry Pi · relay control · hardware failover · HID</dd>
+      <dt>Backend</dt><dd>Node.js · TypeScript · PostgreSQL · Prisma · Redis · BullMQ · Express · REST · webhooks · Python</dd>
+      <dt>Frontend</dt><dd>Next.js · React · Tailwind CSS · shadcn/ui · Zustand · Recharts</dd>
+      <dt>Realtime / games</dt><dd>Unity · C# · IL2CPP · P/Invoke and Win32 API · DirectShow · WASAPI</dd>
+      <dt>AI in production</dt><dd>LLM integration · speech synthesis pipelines · speech recognition (Whisper) · computer vision (Face-API, Tesseract) · per-call cost accounting</dd>
+      <dt>Media</dt><dd>FFmpeg · ASS subtitles · video assembly · audio processing</dd>
+      <dt>Infrastructure</dt><dd>Docker · Docker Compose · Traefik · Cloudflare · Linux (Ubuntu) · VPS administration · remote fleet management</dd>
+      <dt>Integrations</dt><dd>Telegram Bot API (grammY) · Meta Graph · TikTok · YouTube · payment acquiring · OAuth2 / JWT</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How I work</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>I verify on real hardware</h3>
+        <p>Most of what I know about audio capture, HID and embedded came from things failing on actual machines, not from documentation.</p>
+      </div>
+      <div class="card">
+        <h3>I keep work reproducible</h3>
+        <p>Parameters, prompts and costs are written down, so a result can be rebuilt months later — including by someone else.</p>
+      </div>
+      <div class="card">
+        <h3>I write things down, mistakes included</h3>
+        <p>Every project carries a log of decisions and a list of traps, because the expensive part is rediscovering them.</p>
+      </div>
+      <div class="card">
+        <h3>I use AI tools daily</h3>
+        <p>Part of the workflow for code, content and research. What I ship is reviewed, measured and running in production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Where I fit — and where I do not</h2>
+    <div class="grid g2">
+      <div>
+        <h3 style="margin-bottom:14px">Strong fit</h3>
+        <ul class="fit yes">
+          <li><b>Contract product engineer</b> — you hand over a problem, I return a working system: hardware, backend, panel, deployment, documentation.</li>
+          <li><b>Technical lead or CTO of a small team</b> — where the system has to be built from nothing and someone must own every layer.</li>
+          <li><b>Sole engineer of a product</b> inside a bigger company — a niche product that needs one owner rather than a squad.</li>
+          <li><b>Technical consulting</b> on IoT, reliability and AI pipelines — where the value is in knowing which failures are coming.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:14px">Honest limits</h3>
+        <ul class="fit no">
+          <li><b>Not an ML researcher</b> — I integrate and operate models, measure their cost and keep them deterministic; I do not train them.</li>
+          <li><b>Not a designer</b> — my frontend is competent and pragmatic, but visual design is not my craft.</li>
+          <li><b>No mature corporate process yet</b> — formal code review, sprint ceremonies and large inherited codebases are new to me. I read code well and document heavily, but I have not lived inside that machine.</li>
+          <li><b>Poor fit</b> for a large team where I am one interchangeable executor in a stream of tickets — I would rather say that up front than discover it in month two.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Before IT</h2>
+    <div class="grid g2">
+      <div class="card">
+        <div class="sub">2005 – 2017</div>
+        <h3>Navigation officer, offshore and merchant fleet</h3>
+        <p>Twelve years at sea: ship navigation and watch command, operation of complex radio-navigation systems, responsibility for crew and vessel. This is where making decisions under pressure and owning the outcome comes from.</p>
+      </div>
+      <div class="card">
+        <div class="sub">2017 – 2019</div>
+        <h3>City council member</h3>
+        <p>Municipal projects, regulatory work, crisis management, public communication.</p>
+      </div>
+    </div>
+    <p style="margin-top:20px;color:var(--dim)"><b style="color:var(--ink)">Education:</b> Beetroot Academy — Python Development (intensive) · Odesa National Maritime Academy — Navigation, 2005</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Open to engineering roles and contract work — IoT, full-stack, applied AI, media tooling. Remote only.</p>
+    <div class="foot-links">
+      <a href="https://www.linkedin.com/in/sergey-goldakov-113174283/">LinkedIn →</a>
+      <a href="https://github.com/Gotjego">GitHub →</a>
+      <a href="https://drivemaniaquiz.com">drivemaniaquiz.com →</a>
+      <a href="https://raceking.com.ua">raceking.com.ua →</a>
+    </div>
+    <p class="note">Registered as a sole trader in Ukraine, so contracting is straightforward from the paperwork side. English working proficiency.</p>
+  </div>
+</footer>
+
+</body>
+</html>
